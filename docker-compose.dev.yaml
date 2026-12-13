@@ -1,4 +1,93 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: authentik
+      POSTGRES_USER: authentik
+      POSTGRES_PASSWORD: ${AUTHENTIK_POSTGRES_PASSWORD:-authentik-test-password}
+    volumes:
+      - authentik-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - authentiknet
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: --save 60 1 --loglevel warning
+    volumes:
+      - authentik-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - authentiknet
+
+  authentik-server:
+    image: ghcr.io/goauthentik/server:${AUTHENTIK_TAG:-2025.10.1}
+    restart: unless-stopped
+    command: server
+    ports:
+      - "9000:9000"
+      - "9443:9443"
+    environment:
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:-local-development-secret-key-change-this-before-production}
+      AUTHENTIK_POSTGRESQL__HOST: postgres
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${AUTHENTIK_POSTGRES_PASSWORD:-authentik-test-password}
+      AUTHENTIK_REDIS__HOST: redis
+      AUTHENTIK_BOOTSTRAP_EMAIL: ${AUTHENTIK_BOOTSTRAP_EMAIL:-admin@localhost}
+      AUTHENTIK_BOOTSTRAP_PASSWORD: ${AUTHENTIK_BOOTSTRAP_PASSWORD:-authentik-admin-password}
+      AUTHENTIK_BOOTSTRAP_TOKEN: ${AUTHENTIK_BOOTSTRAP_TOKEN:-authentik-local-bootstrap-token}
+      AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+    volumes:
+      - authentik-media:/media
+      - authentik-certs:/certs
+      - authentik-templates:/templates
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - authentiknet
+      - phpnet
+
+  authentik-worker:
+    image: ghcr.io/goauthentik/server:${AUTHENTIK_TAG:-2025.10.1}
+    restart: unless-stopped
+    command: worker
+    environment:
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:-local-development-secret-key-change-this-before-production}
+      AUTHENTIK_POSTGRESQL__HOST: postgres
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${AUTHENTIK_POSTGRES_PASSWORD:-authentik-test-password}
+      AUTHENTIK_REDIS__HOST: redis
+      AUTHENTIK_BOOTSTRAP_EMAIL: ${AUTHENTIK_BOOTSTRAP_EMAIL:-admin@localhost}
+      AUTHENTIK_BOOTSTRAP_PASSWORD: ${AUTHENTIK_BOOTSTRAP_PASSWORD:-authentik-admin-password}
+      AUTHENTIK_BOOTSTRAP_TOKEN: ${AUTHENTIK_BOOTSTRAP_TOKEN:-authentik-local-bootstrap-token}
+      AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+    volumes:
+      - authentik-media:/media
+      - authentik-certs:/certs
+      - authentik-templates:/templates
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - authentiknet
+
   nginx:
     image: nginx:latest
     container_name: homelab-website
@@ -6,7 +95,7 @@ services:
       - ./public:/var/www/html/public:ro
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
-      - 8080:80
+      - "8080:80"
     depends_on:
       - php
     networks:
@@ -15,10 +104,12 @@ services:
 
   php:
     image: ghcr.io/teaspoon-de/prod-php:latest
+    extra_hosts:
+      - "localhost.localdomain:host-gateway"
     environment:
-      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-https://auth.example.invalid/application/o/example-slug}
-      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-replace-with-authentik-client-id}
-      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-replace-with-authentik-client-secret}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-http://localhost.localdomain:9000/application/o/homelab-website}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-homelab-website-local-client}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-homelab-website-local-secret}
       OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI:-http://localhost:8080/oidc/callback}
       OIDC_SCOPES: ${OIDC_SCOPES:-openid profile email groups}
       OIDC_GROUPS_CLAIM: ${OIDC_GROUPS_CLAIM:-groups}
@@ -30,39 +121,19 @@ services:
       - ./composer.json:/var/www/html/composer.json:ro
       - ./composer.lock:/var/www/html/composer.lock:ro
     working_dir: /var/www/html
+    depends_on:
+      - authentik-server
     networks:
       - phpnet
-  #    - dbnet
-
-  #mysql:
-  #  image: mysql:8.0
-  #  container_name: mysql
-  #  environment:
-  #    MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-  #    MYSQL_PASSWORD_QUINT_FELICITY: ${DB_PASSWORD}
-  #  volumes:
-  #    - ./mysql/data:/var/lib/mysql
-  #  networks:
-  #    - dbnet
-
-  #phpmyadmin:
-  #  image: phpmyadmin/phpmyadmin:latest
-  #  container_name: phpmyadmin
-  #  environment:
-  #    PMA_HOST: mysql
-  #    PMA_USER: root
-  #    PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-  #    PMA_ARBITRARY: 1
-  #  ports:
-  #    - 8081:80
-  #  depends_on:
-  #    - mysql
-  #  networks:
-  #    - dbnet
 
 networks:
   webnet:
-    external: false
-#  dbnet:
-#    external: false
   phpnet:
+  authentiknet:
+
+volumes:
+  authentik-postgres:
+  authentik-redis:
+  authentik-media:
+  authentik-certs:
+  authentik-templates:

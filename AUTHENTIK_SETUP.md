@@ -1,6 +1,73 @@
 # Authentik OIDC Einrichtung
 
-Diese Anwendung verwendet den OIDC Authorization Code Flow mit PKCE. Das lokale Projekt enthält keine Zugangsdaten und kann den Authentik-Server nicht konfigurieren.
+Diese Anwendung verwendet den OIDC Authorization Code Flow mit PKCE.
+
+## Lokale Testumgebung
+
+Die lokale Entwicklungs-Compose-Datei startet Authentik, PostgreSQL, Redis, Nginx und PHP:
+
+```bash
+cp -n .env.example .env
+docker compose -f docker-compose.dev.yaml up -d
+```
+
+Öffne danach:
+
+- Website: `http://localhost:8080/`
+- Authentik: `http://localhost:9000/`
+
+Die lokalen Bootstrap-Zugangsdaten stehen in `.env`:
+
+```dotenv
+AUTHENTIK_BOOTSTRAP_EMAIL=admin@localhost
+AUTHENTIK_BOOTSTRAP_PASSWORD=authentik-admin-password
+```
+
+Lokal sind außerdem diese OIDC-Werte vorausgewählt:
+
+```dotenv
+OIDC_ISSUER_URL=http://localhost.localdomain:9000/application/o/homelab-website
+OIDC_CLIENT_ID=homelab-website-local-client
+OIDC_CLIENT_SECRET=homelab-website-local-secret
+OIDC_REDIRECT_URI=http://localhost:8080/oidc/callback
+OIDC_SCOPES=openid profile email groups
+OIDC_GROUPS_CLAIM=groups
+SESSION_COOKIE_SECURE=false
+```
+
+Erstelle in Authentik einen OAuth2/OpenID-Provider mit diesen Werten:
+
+- Name: `CanTab Website Local`
+- Authorization Flow: `Authorization Code`
+- Client-Typ: `Confidential`
+- Client-ID: `homelab-website-local-client`
+- Client-Secret: `homelab-website-local-secret`
+- Redirect URI: `http://localhost:8080/oidc/callback`
+- Post-Logout-Redirect: `http://localhost:8080/`
+
+Lege anschließend eine Application mit Slug `homelab-website` und diesem Provider an.
+
+Für den Gruppen-Claim erstelle unter **Customization → Property Mappings** ein **Scope Mapping** mit dem Scope-Namen `groups` und diesem Python-Code:
+
+```python
+return {
+    "groups": [group.name for group in request.user.ak_groups.all()],
+}
+```
+
+Ordne das Mapping dem Provider zu und starte die Website nach Änderungen neu:
+
+```bash
+docker compose -f docker-compose.dev.yaml up -d --force-recreate php nginx
+```
+
+Zum Zurücksetzen inklusive Authentik-Daten:
+
+```bash
+docker compose -f docker-compose.dev.yaml down -v
+```
+
+Die `.env` darf nicht committed werden.
 
 ## Platzhalter
 
@@ -8,10 +75,6 @@ Diese Anwendung verwendet den OIDC Authorization Code Flow mit PKCE. Das lokale 
 - `APP-SLUG` = Slug deiner Authentik-Application
 - `https://WEBSITE-DOMAIN` = öffentliche Domain dieser Website
 - `CLIENT-ID` und `CLIENT-SECRET` = Werte aus dem erstellten Provider
-
-Die lokale Entwicklungs-Redirect-URI lautet standardmäßig:
-
-`http://localhost:8080/oidc/callback`
 
 Für die Produktivumgebung verwende stattdessen:
 
