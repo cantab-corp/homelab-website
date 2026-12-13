@@ -50,7 +50,9 @@ final class OidcService
             throw new RuntimeException('OIDC claims were not available.');
         }
 
-        if (!isset($claims->iss) || $claims->iss !== rtrim((string) getenv('OIDC_ISSUER_URL'), '/')) {
+        $claimIssuer = isset($claims->iss) ? rtrim((string) $claims->iss, '/') : '';
+        $configuredIssuer = rtrim((string) getenv('OIDC_ISSUER_URL'), '/');
+        if ($claimIssuer === '' || $claimIssuer !== $configuredIssuer) {
             throw new RuntimeException('OIDC issuer validation failed.');
         }
 

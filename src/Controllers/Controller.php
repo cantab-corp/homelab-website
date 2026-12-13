@@ -61,6 +61,12 @@ class Controller {
             exit;
         } catch (Throwable $e) {
             unset($_SESSION['oidc_authenticated']);
+            $details = preg_replace(
+                '/(client_secret|access_token|refresh_token|id_token|code)=([^&\s]+)/i',
+                '$1=[redacted]',
+                $e->getMessage()
+            );
+            error_log('OIDC callback failed [' . get_class($e) . ']: ' . substr((string) $details, 0, 500));
             http_response_code(400);
             echo 'OIDC-Anmeldung fehlgeschlagen.';
         }
