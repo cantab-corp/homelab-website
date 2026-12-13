@@ -1,0 +1,203 @@
+:root {
+    --bg: var(--schwatz);
+    --bgCon: var(--schwatzCon);
+    --text: var(--white);
+    --textCon: var(--whiteCon);
+    --main: var(--green);
+    --con: var(--greenCon);
+
+    --white: #ffffff;
+    --whiteCon: #8a8b8b;
+    --green: #1ca250;
+    --greenCon: #135b2f;
+    --yellow: #f0b823;
+    --yellowCon: #b29135;
+    --orange: #f38600;
+    --red: #da2c00;
+    --schwatz: #000000;
+    --schwatzCon: #3d3725;
+    --ncGrau: #171717;
+
+    --invis: rgba(32, 67, 112, 0);
+    --blackShade: rgba(0, 0, 0, 0.818);
+
+    --trbg: rgba(0, 0, 0, 0.33);
+    --blur: blur(10px);
+
+    --bshadow: 0 .25rem .5rem 0rem rgba(3, 3, 3, .48), 0 0 .25rem 0 rgba(3, 3, 3, .24);
+
+    --fontStandart: "PT Sans", sans-serif;
+    --fontHead: "Special Elite", sans-serif;
+    --fontAnton: "Anton", sans-serif;
+    --fontPoppins: "Poppins", sans-serif;
+    --fontAllura: "Allura", cursive;
+    --fontCalSans: "Cal Sans", sans-serif;
+
+    --containerMaxWidth: 1000px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html, body {
+    width: 100%;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;    font-family: var(--fontPoppins);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+html {
+    background-color: var(--bg);
+}
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+#bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background-size: auto auto;
+    background-position: left top;
+    background-repeat: no-repeat;
+}
+#blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+
+/* Eigene Klassen */
+.null {display: none;}
+.unselectable {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+.small {font-size: 0.875rem;}
+.container {
+    width: min(100% - 4rem, var(--containerMaxWidth));
+    display: flex;
+    flex-direction: column;
+}
+.head {
+    font-size: 2.5rem;
+    line-height: 3rem;
+    font-family: var(--fontCalSans);
+    letter-spacing: .1rem;
+    font-weight: 400;
+    font-style: normal;
+    align-self: center;
+    text-align: center;
+}
+.element {
+    --color: var(--text);
+    color: var(--color);
+    display: flex;
+    gap: .5rem;
+    align-items: start;
+}
+.element svg {
+    color: var(--color);
+    height: 1.5rem;
+    width: 1.5rem;
+}
+.button {
+    --color: var(--bg);
+    --contrast: var(--text);
+    display: flex;
+    gap: .5rem;
+    justify-content: center;
+    align-items: center;
+    color: var(--color);
+    background-color: var(--contrast);
+    align-self: center;
+    width: fit-content;
+    padding: .5rem 2rem;
+    border: none;
+    border-radius: 2.5rem;
+    font-family: var(--fontPoppins);
+    cursor: pointer;
+    p, svg {
+        color: var(--color);
+    }
+}
+.blur {
+    background-color: var(--trbg);
+    backdrop-filter: var(--blur);
+}
+.bshadow {
+    box-shadow: var(--bshadow);
+}
+
+/* Schriftarten */
+.anton {
+    font-family: var(--fontAnton);
+    font-weight: 400;
+    font-style: normal;
+}
+.allura {
+    font-family: var(--fontAllura);
+    font-weight: 400;
+    font-style: normal;
+}
+.cal-sans {
+  font-family: "Cal Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+
+/* Elemente */
+section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 500;
+}
+button {
+    outline: none;
+    border: none;
+    cursor: pointer;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+a,
+a:visited,
+a:hover,
+a:active,
+a:focus {
+    color: inherit;
+    text-decoration: none;
+    text-decoration-color: currentColor;
+}
+h1 {font-size: 2rem;}
+h2 {font-size: 1.5rem;}
+p {font-size: 1rem;}
+img,
+video,
+svg {max-width: 100%;}
+b {font-weight: 800;}

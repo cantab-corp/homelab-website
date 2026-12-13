@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cantab-corp.de/sitemap.xml

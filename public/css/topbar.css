@@ -1,0 +1,103 @@
+header {
+    position: sticky;
+    top: 0;
+    height: 5rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .5rem 1rem;
+    z-index: 498;
+
+    .logo {
+        width: 3rem;
+        height: 3rem;
+        cursor: pointer;
+    }
+
+    svg {
+        width: 3rem;
+        height: 3rem;
+        color: var(--text);
+        cursor: pointer;
+    }
+
+    .right {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+
+        .loginIcon, .loginIcon svg {
+            height: 2.5rem;
+            width: 2.5rem;
+        }
+
+        .menuIcon {
+            display: none;
+        }
+    }
+}
+
+
+
+nav.open {
+    display: flex;
+}
+nav {
+    /*TODO disable Scrolling*/
+
+    padding-top: 10rem;
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100lvh;
+    width: 100%;
+    z-index: 497;
+    background-color: var(--blackShade);
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--fontAnton);
+
+    .container {
+        width: min(100% - 4rem, 600px);
+    }
+
+    .menu {
+        align-items: end;
+        a {
+            font-family: var(--fontAnton);
+            font-size: 2rem;
+            text-align: center;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    }
+    .rechtlich {
+        padding: 3rem 0;
+        align-items: end;
+        gap: .25rem;
+        a {
+            font-weight: 600;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    }
+    .instagram {
+        flex-direction: row;
+        justify-content: end;
+        gap: .5rem;
+        svg {
+            height: 1.5rem;
+            width: 1.5rem;
+            fill: var(--text);
+        }
+    }
+    .instagram:hover p {
+            text-decoration: underline;
+        }
+    
+}

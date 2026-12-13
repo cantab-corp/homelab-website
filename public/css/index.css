@@ -1,0 +1,143 @@
+#hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3dvh;
+    height: 70lvh;
+    padding-bottom: 5rem;
+    .logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        width: min(30rem, 100vw - 4rem);
+
+        .image {width: 100%;}
+        .button {
+            width: 100%;
+            padding: .5rem 0;
+        }
+    }
+}
+
+#info {
+    background-color: var(--bg);
+    padding: 5rem 0;
+    gap: 5rem;
+    border-radius: 1rem;
+
+    .global.head {
+        align-self: center;
+    }
+    .container {
+        gap: 2rem;
+    }
+    .infotext.container {
+        align-self: center;
+        width: min(100%, 40rem);
+        gap: 1rem;
+    }
+    .smaller.head {
+        width: 100%;
+        font-size: 1.5rem;
+        line-height: 2rem;
+        letter-spacing: .05rem;
+        text-align: left;
+    }
+}
+
+
+#applications {
+    padding: 5rem 0;
+}
+#applications .container {
+    gap: 2rem;
+
+    .apps {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+    .app {
+        background-color: var(--bg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 2rem;
+        border-radius: 1rem;
+        width: 100%;
+        text-align: center;
+
+        .image {
+            height: min(15vw, 100px);
+        }
+        .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    .button {
+        --color: var(--main);
+        color: var(--text);
+    }
+    .button:hover {
+        color: var(--bg);
+    }
+}
+#slogan {
+    padding: 5rem 0 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg);
+    color: var(--text);
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    .container {
+        gap: 1rem;
+        width: min(100% - 4rem, 40rem);
+    }
+    .head {
+        width: 100%;
+        font-size: 1.5rem;
+        line-height: 2rem;
+        letter-spacing: .05rem;
+        text-align: left;
+    }
+}
+
+
+@media only screen and (min-width: 1100px) {
+
+    #hero {
+        height: 50lvh;
+    }
+
+    #info {
+        padding: 10rem 0;
+        border-radius: 0;
+    }
+    #slogan {
+        padding: 10rem 0 3rem;
+        border-radius: 0;
+    }
+
+    #applications .container {
+        width: min(100% - 4rem, var(--containerMaxWidth));
+
+        .apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+            align-items: stretch;
+            width: 100%;
+        }
+    }
+
+}

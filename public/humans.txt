@@ -1,0 +1,7 @@
+/* TEAM */
+Website: https://cantab-corp.de
+Developer: Finn (TeaSpoon Development on teaspoon.de)
+
+/* CREDITS */
+Design: In-House (self-written)
+Server: Self-hosted
