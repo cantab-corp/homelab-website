@@ -1,0 +1,9 @@
+{
+  "name": "cantab/homelab-website",
+  "description": "CanTab homelab website with Authentik OIDC login",
+  "type": "project",
+  "require": {
+    "php": "^8.1",
+    "jumbojett/openid-connect-php": "^1.0"
+  }
+}

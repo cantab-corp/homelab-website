@@ -1,0 +1,25 @@
+{
+  "apps": [
+    {
+      "name": "Nextcloud",
+      "description": "Dateien, Kalender und Kontakte",
+      "url": "https://cloud.example.invalid",
+      "icon": "cloud",
+      "groups": ["user", "elevated", "admin"]
+    },
+    {
+      "name": "Immich",
+      "description": "Fotos und Videos",
+      "url": "https://photos.example.invalid",
+      "icon": "images",
+      "groups": ["user", "elevated", "admin"]
+    },
+    {
+      "name": "Admin",
+      "description": "Serververwaltung",
+      "url": "https://admin.example.invalid",
+      "icon": "settings",
+      "groups": ["admin"]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+#dashboard {
+    width: min(100% - 4rem, var(--containerMaxWidth));
+    min-height: 70vh;
+    margin: 3rem auto 5rem;
+    gap: 2.5rem;
+}
+
+.dashboard-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem;
+    border-radius: 1rem;
+    background: rgba(0, 0, 0, 0.68);
+    box-shadow: var(--bshadow);
+}
+
+.dashboard-header h1 {
+    font-family: var(--fontCalSans);
+    letter-spacing: 0.03em;
+}
+
+.eyebrow {
+    color: var(--whiteCon);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.account-email {
+    color: var(--whiteCon);
+}
+
+.logout-button {
+    --contrast: var(--white);
+    --color: var(--bg);
+}
+
+#dashboard-apps {
+    width: 100%;
+    gap: 1.5rem;
+}
+
+.dashboard-app-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+}
+
+.dashboard-app-card {
+    min-height: 9rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: rgba(0, 0, 0, 0.68);
+    transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.dashboard-app-card:hover,
+.dashboard-app-card:focus-visible {
+    transform: translateY(-3px);
+    background: rgba(28, 162, 80, 0.22);
+}
+
+.app-icon {
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.75rem;
+    background: var(--green);
+    color: white;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.app-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.app-copy strong {
+    font-family: var(--fontCalSans);
+    font-size: 1.15rem;
+}
+
+.app-copy span,
+.no-apps {
+    color: var(--whiteCon);
+}
+
+.no-apps {
+    text-align: center;
+}
+
+@media only screen and (max-width: 700px) {
+    #dashboard {
+        width: min(100% - 2rem, var(--containerMaxWidth));
+        margin-top: 1.5rem;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 1.25rem;
+    }
+}

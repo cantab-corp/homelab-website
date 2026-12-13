@@ -15,12 +15,20 @@ services:
 
   php:
     image: ghcr.io/teaspoon-de/prod-php:latest
-  #  environment:
-  #    - DB_USER=${DB_USER}
-  #    - DB_PASSWORD=${DB_PASSWORD}
+    environment:
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-https://auth.example.invalid/application/o/example-slug}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-replace-with-authentik-client-id}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-replace-with-authentik-client-secret}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI:-http://localhost:8080/oidc/callback}
+      OIDC_SCOPES: ${OIDC_SCOPES:-openid profile email groups}
+      OIDC_GROUPS_CLAIM: ${OIDC_GROUPS_CLAIM:-groups}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
     volumes:
       - ./public:/var/www/html/public:ro
       - ./src:/var/www/html/src:ro
+      - ./vendor:/var/www/html/vendor:ro
+      - ./composer.json:/var/www/html/composer.json:ro
+      - ./composer.lock:/var/www/html/composer.lock:ro
     working_dir: /var/www/html
     networks:
       - phpnet
