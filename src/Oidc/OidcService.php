@@ -39,6 +39,9 @@ final class OidcService
 
     public function handleCallback(): array
     {
+        // The library removes openid_connect_nonce after successful JWT validation.
+        // Preserve it before authenticate() so the application-level nonce check
+        // can still validate the returned claims afterwards.
         $expectedNonce = $_SESSION['openid_connect_nonce'] ?? null;
 
         if (!$this->client->authenticate()) {
