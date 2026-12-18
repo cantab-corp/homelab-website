@@ -24,6 +24,8 @@ $router = new Router();
 
 $router->get('/sitemap.xml', [Controller::class, 'sitemap']);
 $router->get('/', [Controller::class, 'index']);
+$router->get('/status', [Controller::class, 'status']);
+$router->get('/status/check', [Controller::class, 'statusCheck']);
 $router->get('/dashboard', [Controller::class, 'dashboard']);
 $router->get('/dashboard.php', [Controller::class, 'dashboard']);
 $router->get('/oidc/login', [Controller::class, 'oidcLogin']);
