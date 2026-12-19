@@ -33,6 +33,58 @@ class Controller {
         $this->render('pages/index', compact('pageTitle', 'canonical', 'description', 'css'));
     }
 
+    public function status() {
+        $pageTitle = 'Status - CanTab HomeServer';
+        $description = 'Status des CanTab HomeServers';
+        $css = array('dashboard', 'status');
+        $canonical = 'https://cantab-corp.de/status';
+        $services = require __DIR__ . '/../config/status-services.php';
+        $this->render('pages/status', compact('pageTitle', 'canonical', 'description', 'css', 'services'));
+    }
+
+    public function statusCheck() {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        session_write_close();
+        $services = require __DIR__ . '/../config/status-services.php';
+        $multi = curl_multi_init();
+        $handles = [];
+        foreach ($services as $id => $service) {
+            $handle = curl_init($service['url']);
+            curl_setopt_array($handle, [
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_MAXREDIRS => 3,
+                CURLOPT_CONNECTTIMEOUT => 3,
+                CURLOPT_TIMEOUT => 6,
+                CURLOPT_USERAGENT => 'CanTab-Status/1.0',
+                CURLOPT_WRITEFUNCTION => static fn($handle, $data) => strlen($data),
+                CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+                CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            ]);
+            curl_multi_add_handle($multi, $handle);
+            $handles[$id] = $handle;
+        }
+        do {
+            $result = curl_multi_exec($multi, $running);
+            if ($running && $result === CURLM_OK) {
+                curl_multi_select($multi, 1.0);
+            }
+        } while ($running && $result === CURLM_OK);
+        $statuses = [];
+        foreach ($handles as $id => $handle) {
+            $code = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+            $reachable = curl_errno($handle) === 0 && $code >= 100 && $code < 500;
+            $statuses[$id] = [
+                'reachable' => $reachable,
+                'latency_ms' => $reachable ? (int) round(curl_getinfo($handle, CURLINFO_TOTAL_TIME) * 1000) : null,
+            ];
+            curl_multi_remove_handle($multi, $handle);
+            curl_close($handle);
+        }
+        curl_multi_close($multi);
+        echo json_encode($statuses);
+    }
+
     public function oidcLogin()
     {
         try {
