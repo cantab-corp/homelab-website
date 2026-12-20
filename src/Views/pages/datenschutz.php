@@ -1,5 +1,5 @@
 <section><div class="container">
-    <h1 class="anton">Datenschutzerklärung</h1>
+    <h1 class="cal-sans">Datenschutzerklärung</h1>
     <ol>
         <li>
             <h2>Verantwortlicher</h2>

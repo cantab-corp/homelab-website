@@ -1,5 +1,5 @@
 <section><div class="container">
-    <h1 class="anton">Impressum</h1>
+    <h1 class="cal-sans">Impressum</h1>
     <article>
         <h2>Angaben gemäß § 5 DDG:</h2>
         <p>Finn Kittelmann<br>
