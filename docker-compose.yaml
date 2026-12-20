@@ -1,34 +1,30 @@
 services:
   nginx:
-    image: ${NGINX_IMAGE:-ghcr.io/cantab-corp/homelab-website-nginx:latest}
+    image: ghcr.io/cantab-corp/homelab-website-nginx:latest
     container_name: homelab-website
     restart: unless-stopped
-    environment:
-      VIRTUAL_HOST: ${VIRTUAL_HOST:-website.example.invalid}
-      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST:-website.example.invalid}
-      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL:-admin@example.invalid}
     depends_on:
       - php
     networks:
-      - webnet
-      - phpnet
+      - proxy
 
   php:
-    image: ${PHP_IMAGE:-ghcr.io/cantab-corp/homelab-website-php:latest}
+    image: ghcr.io/cantab-corp/homelab-website-php:latest
     restart: unless-stopped
     environment:
-      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?Set OIDC_ISSUER_URL in .env}
-      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?Set OIDC_CLIENT_ID in .env}
-      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?Set OIDC_CLIENT_SECRET in .env}
-      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI:?Set OIDC_REDIRECT_URI in .env}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI}
       OIDC_SCOPES: ${OIDC_SCOPES:-openid profile email groups}
       OIDC_GROUPS_CLAIM: ${OIDC_GROUPS_CLAIM:-groups}
       SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-true}
     working_dir: /var/www/html
+    volumes:
+      - ./config:/var/www/html/src/config:ro
     networks:
-      - phpnet
+      - proxy
 
 networks:
-  webnet:
+  proxy:
     external: true
-  phpnet:
