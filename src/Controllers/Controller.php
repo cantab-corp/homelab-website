@@ -11,7 +11,7 @@ class Controller {
         require __DIR__ . "/../Views/layout/main.php";
     }
 
-    private function isLoggedIn(): bool
+    public static function isLoggedIn(): bool
     {
         return !empty($_SESSION['oidc_authenticated']) && !empty($_SESSION['oidc_subject']);
     }
@@ -22,7 +22,7 @@ class Controller {
 
     public function index() {
         if ($this->isLoggedIn()) {
-            header('Location: /dashboard.php', true, 302);
+            header('Location: /home', true, 302);
             exit;
         }
 
@@ -109,7 +109,7 @@ class Controller {
             $_SESSION['oidc_groups'] = $user['groups'];
             $_SESSION['oidc_id_token'] = $user['id_token'];
 
-            header('Location: /dashboard.php', true, 302);
+            header('Location: /home', true, 302);
             exit;
         } catch (Throwable $e) {
             unset($_SESSION['oidc_authenticated']);
@@ -152,11 +152,12 @@ class Controller {
 
         $configFile = __DIR__ . '/../config/apps.json';
         $apps = [];
+        $quicks = [];
         $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
-        if (is_array($config) && isset($config['apps']) && is_array($config['apps'])) {
+        if (is_array($config) && isset($config['apps']) && is_array($config['apps'])&& isset($config['quicks']) && is_array($config['quicks'])) {
             $userGroups = array_map('strval', $_SESSION['oidc_groups'] ?? []);
             foreach ($config['apps'] as $app) {
-                if (!is_array($app) || !isset($app['name'], $app['description'], $app['url'], $app['groups'])) {
+                if (!is_array($app) || !isset($app['name'], $app['url'], $app['groups'])) {
                     continue;
                 }
                 $requiredGroups = array_map('strval', (array) $app['groups']);
@@ -169,13 +170,27 @@ class Controller {
                     $apps[] = $app;
                 }
             }
+            foreach ($config['quicks'] as $quick) {
+                if (!is_array($quick) || !isset($quick['name'], $quick['url'], $quick['groups'])) {
+                    continue;
+                }
+                $requiredGroups = array_map('strval', (array) $quick['groups']);
+                if (array_intersect($userGroups, $requiredGroups)) {
+                    $url = (string) $quick['url'];
+                    $scheme = parse_url($url, PHP_URL_SCHEME);
+                    if (!in_array(strtolower((string) $scheme), ['http', 'https'], true)) {
+                        continue;
+                    }
+                    $quicks[] = $quick;
+                }
+            }
         }
 
-        $pageTitle = 'Dashboard - CanTab HomeServer';
-        $description = 'Persönliches CanTab-Dashboard';
+        $pageTitle = 'Home - CanTab HomeServer';
+        $description = 'Startseite für CanTab Benutzer';
         $css = array('dashboard');
-        $canonical = 'https://cantab-corp.de/dashboard.php';
-        $this->render('pages/dashboard', compact('pageTitle', 'canonical', 'description', 'css', 'apps'));
+        $canonical = 'https://cantab-corp.de/home';
+        $this->render('pages/dashboard', compact('pageTitle', 'canonical', 'description', 'css', 'apps', 'quicks'));
     }
 
     public function impressum() {

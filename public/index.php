@@ -27,7 +27,7 @@ $router->get('/', [Controller::class, 'index']);
 $router->get('/status', [Controller::class, 'status']);
 $router->get('/status/check', [Controller::class, 'statusCheck']);
 $router->get('/dashboard', [Controller::class, 'dashboard']);
-$router->get('/dashboard.php', [Controller::class, 'dashboard']);
+$router->get('/home', [Controller::class, 'dashboard']);
 $router->get('/oidc/login', [Controller::class, 'oidcLogin']);
 $router->get('/oidc/callback', [Controller::class, 'oidcCallback']);
 $router->post('/oidc/logout', [Controller::class, 'oidcLogout']);

@@ -1,25 +1,95 @@
 {
   "apps": [
     {
-      "name": "Nextcloud",
-      "description": "Dateien, Kalender und Kontakte",
-      "url": "https://cloud.example.invalid",
-      "icon": "cloud",
-      "groups": ["user", "elevated", "admin"]
-    },
-    {
       "name": "Immich",
-      "description": "Fotos und Videos",
-      "url": "https://photos.example.invalid",
-      "icon": "images",
-      "groups": ["user", "elevated", "admin"]
+      "description": "Speichern und Organisieren deiner Fotos, Videos & Erinnerungen",
+      "url": "https://photos.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/immichA.png",
+      "groups": ["user", "elevated"]
     },
     {
-      "name": "Admin",
-      "description": "Serververwaltung",
-      "url": "https://admin.example.invalid",
+      "name": "Mealie",
+      "description": "Gemeinsame Sammlung von Rezepten, Essensplanung",
+      "url": "https://recipes.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/mealieA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Nextcloud",
+      "description": "Das Herz des Servers. Verwaltet Dateien, Kalender & Kontakte",
+      "url": "https://cloud.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Vaultwarden",
+      "description": "Sicheres Speichern und Verwalten deiner Passwörter",
+      "url": "https://passwords.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/vaultwardenA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Wiki",
+      "description": "Wenn du Hilfe brauchst, ist das deine erste Anlaufstelle.",
+      "url": "https://wiki.cantab-corp.de",
       "icon": "settings",
-      "groups": ["admin"]
+      "groups": ["user", "elevated"]
+    }
+  ],
+  "quicks": [
+    {
+      "name": "Bilder",
+      "url": "https://photos.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/immichA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Dateien",
+      "url": "https://files.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Kalender",
+      "url": "https://calendar.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Kontakte",
+      "url": "https://contacts.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Mail",
+      "url": "https://mail.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Musik",
+      "url": "https://navidrome.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Passwörter",
+      "url": "https://passwords.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/vaultwardenA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Rezepte",
+      "url": "https://recipes.cantab-corp.de",
+      "icon": "https://static.cantab-corp.de/resources/icons/mealieA.png",
+      "groups": ["user", "elevated"]
+    },
+    {
+      "name": "Wiki",
+      "url": "https://wiki.cantab-corp.de",
+      "icon": "settings",
+      "groups": ["user", "elevated"]
     }
   ]
 }
