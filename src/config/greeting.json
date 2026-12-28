@@ -1,0 +1,35 @@
+{
+  "general": {
+    "weight": 65,
+    "messages": [
+      "Hallo, {name}! Wie geht's?",
+      "Was geht, {name}?",
+      "Hey {name}!",
+      "{name} in the House!",
+      "Schachtelzähler, was geht?"
+    ]
+  },
+  "night": {
+    "weight": 20,
+    "condition": {
+      "start": 22,
+      "end": 5
+    },
+    "messages": [
+      "Hey {name}, noch wach?",
+      "Kannst du auch nicht schlafen, {name}?",
+      "{name} ist eine Nachteule!"
+    ]
+  },
+  "christmas": {
+    "weight": 70,
+    "condition": {
+      "dates": ["12-24", "12-25", "12-26"]
+    },
+    "messages": [
+      "Frohe Weihnachten, {name}!",
+      "Hey {name}, schon in Weihnachtsstimmung?",
+      "Ho ho ho, {name}!"
+    ]
+  }
+}
