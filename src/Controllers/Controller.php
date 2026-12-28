@@ -38,7 +38,10 @@ class Controller {
         $description = 'Status des CanTab HomeServers';
         $css = array('dashboard', 'status');
         $canonical = 'https://cantab-corp.de/status';
-        $services = require __DIR__ . '/../config/status-services.php';
+        // Config auslesen
+        $configFile = __DIR__ . '/../config/services.json';
+        $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
+        $services = is_array($config) && isset($config['services']) && is_array($config['services']) ? $config['services'] : [];
         $this->render('pages/status', compact('pageTitle', 'canonical', 'description', 'css', 'services'));
     }
 
@@ -46,7 +49,12 @@ class Controller {
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
         session_write_close();
-        $services = require __DIR__ . '/../config/status-services.php';
+
+        // Config auslesen
+        $configFile = __DIR__ . '/../config/services.json';
+        $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
+        $services = is_array($config) && isset($config['services']) && is_array($config['services']) ? $config['services'] : [];
+
         $multi = curl_multi_init();
         $handles = [];
         foreach ($services as $id => $service) {
@@ -150,10 +158,13 @@ class Controller {
             exit;
         }
 
+        // APPLICATIONS AND QUICK LINKS
+        // Config auslesen
         $configFile = __DIR__ . '/../config/apps.json';
         $apps = [];
         $quicks = [];
         $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
+
         if (is_array($config) && isset($config['apps']) && is_array($config['apps'])&& isset($config['quicks']) && is_array($config['quicks'])) {
             $userGroups = array_map('strval', $_SESSION['oidc_groups'] ?? []);
             foreach ($config['apps'] as $app) {
@@ -186,11 +197,17 @@ class Controller {
             }
         }
 
+        // WIKI ARTICLES
+        // Config auslesen
+        $configFile = __DIR__ . '/../config/wiki.json';
+        $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
+        $wikiArticles = is_array($config) && isset($config['articles']) && is_array($config['articles']) ? $config['articles'] : [];
+
         $pageTitle = 'Home - CanTab HomeServer';
         $description = 'Startseite für CanTab Benutzer';
         $css = array('dashboard');
         $canonical = 'https://cantab-corp.de/home';
-        $this->render('pages/dashboard', compact('pageTitle', 'canonical', 'description', 'css', 'apps', 'quicks'));
+        $this->render('pages/dashboard', compact('pageTitle', 'canonical', 'description', 'css', 'apps', 'quicks', 'wikiArticles'));
     }
 
     public function impressum() {

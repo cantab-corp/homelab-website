@@ -32,7 +32,7 @@
       "name": "Wiki",
       "description": "Wenn du Hilfe brauchst, ist das deine erste Anlaufstelle.",
       "url": "https://wiki.cantab-corp.de",
-      "icon": "settings",
+      "icon": "/favicon.svg",
       "groups": ["user", "elevated"]
     }
   ],
@@ -40,55 +40,55 @@
     {
       "name": "Bilder",
       "url": "https://photos.cantab-corp.de",
-      "icon": "https://static.cantab-corp.de/resources/icons/immichA.png",
+      "icon": "photos",
       "groups": ["user", "elevated"]
     },
     {
       "name": "Dateien",
       "url": "https://files.cantab-corp.de",
-      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "icon": "files",
       "groups": ["user", "elevated"]
     },
     {
       "name": "Kalender",
       "url": "https://calendar.cantab-corp.de",
-      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "icon": "calendar",
       "groups": ["user", "elevated"]
     },
     {
       "name": "Kontakte",
       "url": "https://contacts.cantab-corp.de",
-      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "icon": "contacts",
       "groups": ["user", "elevated"]
     },
     {
       "name": "Mail",
       "url": "https://mail.cantab-corp.de",
-      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "icon": "mail",
       "groups": ["user", "elevated"]
     },
     {
       "name": "Musik",
       "url": "https://navidrome.cantab-corp.de",
-      "icon": "https://static.cantab-corp.de/resources/icons/nextcloudA.png",
+      "icon": "music",
       "groups": ["user", "elevated"]
     },
     {
       "name": "Passwörter",
       "url": "https://passwords.cantab-corp.de",
-      "icon": "https://static.cantab-corp.de/resources/icons/vaultwardenA.png",
+      "icon": "passwords",
       "groups": ["user", "elevated"]
     },
     {
       "name": "Rezepte",
       "url": "https://recipes.cantab-corp.de",
-      "icon": "https://static.cantab-corp.de/resources/icons/mealieA.png",
+      "icon": "recipes",
       "groups": ["user", "elevated"]
     },
     {
       "name": "Wiki",
       "url": "https://wiki.cantab-corp.de",
-      "icon": "settings",
+      "icon": "wiki",
       "groups": ["user", "elevated"]
     }
   ]

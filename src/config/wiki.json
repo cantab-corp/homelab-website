@@ -1,0 +1,24 @@
+{
+    "articles": [
+        {
+            "title": "Erste Schritte",
+            "content": "Ein kurzes Sicherheits-Briefing für den optimalen Schutz deines CanTab-Kontos.",
+            "url": "https://wiki.cantab-corp.de/de/home/setup"
+        },
+        {
+            "title": "Anwendungen",
+            "content": "Hier findest du Anleitungen und generelle Informationen zu all unseren Diensten.",
+            "url": "https://wiki.cantab-corp.de/home/applications"
+        },
+        {
+            "title": "Unsere Cloud - Nextcloud",
+            "content": "Alles was du über die Cloud wissen musst.",
+            "url": "https://wiki.cantab-corp.de/de/home/applications/cloud"
+        },
+        {
+            "title": "Unsere Musikbibliothek - Navidrome",
+            "content": "Wie du auf unsere Musikbibliothek zugreifen kannst.",
+            "url": "https://wiki.cantab-corp.de/de/home/applications/music"
+        }
+    ]
+}
