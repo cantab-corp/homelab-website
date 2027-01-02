@@ -1,4 +1,4 @@
-const cards = document.querySelectorAll('.status-card');
+const cards = document.querySelectorAll('.status .card');
 
 fetch('/status/check', { cache: 'no-store' })
     .then((response) => {

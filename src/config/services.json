@@ -49,6 +49,11 @@
             "name": "Landing",
             "url": "https://cantab-corp.de",
             "logo": "/resources/logoInv.svg"
+        },
+        "hallo": {
+            "name": "Test",
+            "url": "https://hallo.cantab-corp.de",
+            "logo": "/resources/logoInv.svg"
         }
     }
 }

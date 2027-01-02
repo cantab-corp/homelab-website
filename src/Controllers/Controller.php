@@ -26,23 +26,57 @@ class Controller {
             exit;
         }
 
+        // APPLICATIONS
+        // Config auslesen
+        $configFile = __DIR__ . '/../config/apps.json';
+        $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
+        $apps = is_array($config) && isset($config['apps']) && is_array($config['apps']) ? ($config['apps'] ?? []): [];
+
         $pageTitle = 'CanTab HomeServer';
         $description = 'HomeServer Projekt von Finn und Paul';
         $css = array('index', 'hero');
         $canonical = 'https://cantab-corp.de/';
-        $this->render('pages/index', compact('pageTitle', 'canonical', 'description', 'css'));
+        $this->render('pages/index', compact('pageTitle', 'canonical', 'description', 'css', 'apps'));
     }
 
     public function status() {
-        $pageTitle = 'Status - CanTab HomeServer';
-        $description = 'Status des CanTab HomeServers';
-        $css = array('dashboard', 'status');
-        $canonical = 'https://cantab-corp.de/status';
+        $isLoggedIn = $this->isLoggedIn();
+
+        // QUICK LINKS
+        // Config auslesen
+        $configFile = __DIR__ . '/../config/apps.json';
+        $quicks = [];
+        $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
+
+        if (is_array($config) && isset($config['quicks']) && is_array($config['quicks'])) {
+            $userGroups = array_map('strval', $_SESSION['oidc_groups'] ?? []);
+            foreach ($config['quicks'] as $quick) {
+                if (!is_array($quick) || !isset($quick['name'], $quick['url'], $quick['groups'])) {
+                    continue;
+                }
+                $requiredGroups = array_map('strval', (array) $quick['groups']);
+                if (array_intersect($userGroups, $requiredGroups)) {
+                    $url = (string) $quick['url'];
+                    $scheme = parse_url($url, PHP_URL_SCHEME);
+                    if (!in_array(strtolower((string) $scheme), ['http', 'https'], true)) {
+                        continue;
+                    }
+                    $quicks[] = $quick;
+                }
+            }
+        }
+
+        // SERVICES
         // Config auslesen
         $configFile = __DIR__ . '/../config/services.json';
         $config = is_file($configFile) ? json_decode((string) file_get_contents($configFile), true) : null;
         $services = is_array($config) && isset($config['services']) && is_array($config['services']) ? $config['services'] : [];
-        $this->render('pages/status', compact('pageTitle', 'canonical', 'description', 'css', 'services'));
+
+        $pageTitle = 'Status - CanTab HomeServer';
+        $description = 'Status des CanTab HomeServers';
+        $css = array('dashboard', 'status');
+        $canonical = 'https://cantab-corp.de/status';
+        $this->render('pages/status', compact('pageTitle', 'canonical', 'description', 'css', 'quicks', 'services', 'isLoggedIn'));
     }
 
     public function statusCheck() {
@@ -151,8 +185,7 @@ class Controller {
         }
     }
 
-    public function dashboard()
-    {
+    public function dashboard() {
         if (!$this->isLoggedIn()) {
             header('Location: /', true, 302);
             exit;

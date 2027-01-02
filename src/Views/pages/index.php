@@ -27,38 +27,16 @@
     <div class="container">
         <h2 class="head">Apps</h2>
         <div class="apps">
-            <div class="app blur bshadow">
-                <div class="image"><img
-                    src="/resources/apps/nextcloudA.png"
-                    alt="Nextcloud Logo"
-                ></div>
-                <h3 class="cal-sans">Nextcloud</h3>
-                <p>Das Herz der Cloud. Verwaltet Dateien, Kalender & Kontakte</p>
-            </div>
-            <div class="app blur bshadow">
-                <div class="image"><img
-                    src="/resources/apps/vaultwardenA.png"
-                    alt="Vaultwarden Logo"
-                ></div>
-                <h3 class="cal-sans">Vaultwarden</h3>
-                <p>Sicheres Speichern und Verwalten von Passwörtern</p>
-            </div>
-            <div class="app blur bshadow">
-                <div class="image"><img
-                    src="/resources/apps/immichA.png"
-                    alt="Immich Logo"
-                ></div>
-                <h3 class="cal-sans">Immich</h3>
-                <p>Speichern und Organisieren von Fotos, Videos & Erinnerungen</p>
-            </div>
-            <div class="app blur bshadow">
-                <div class="image"><img
-                    src="/resources/apps/mealieA.png"
-                    alt="Mealie Logo"
-                ></div>
-                <h3 class="cal-sans">Mealie</h3>
-                <p>Gemeinsame Sammlung von Rezepten & Essensplanung</p>
-            </div>
+            <?php foreach ($apps as $app): ?>
+                <div class="app blur bshadow">
+                    <div class="image"><img
+                        src="<?= htmlspecialchars((string) ($app['icon'] ?? '/favicon.svg'), ENT_QUOTES, 'UTF-8') ?>"
+                        alt="<?= htmlspecialchars((string) $app['name'], ENT_QUOTES, 'UTF-8') ?> Logo"
+                    ></div>
+                    <h3 class="cal-sans"><?= htmlspecialchars((string) $app['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+                    <p><?= htmlspecialchars((string) $app['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                </div>
+            <?php endforeach; ?>
         </div>
         
     </div>
